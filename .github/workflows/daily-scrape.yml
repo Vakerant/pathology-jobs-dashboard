@@ -119,7 +119,7 @@ jobs:
     # Only when the laptop has not published for 36h (or on a manual run).
     # Never on push / pull_request: two scrapers publishing would flip the
     # live site between two different datasets.
-    if: needs.freshness.outputs.stale == 'true'
+    if: github.event_name != 'pull_request' && needs.freshness.outputs.stale == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
